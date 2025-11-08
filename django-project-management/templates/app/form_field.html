@@ -1,0 +1,29 @@
+<!-- Template macro for rendering Django Form fields -->
+{% comment %}
+Usage: {% include 'app/form_field.html' with field=form.fieldname %}
+{% endcomment %}
+
+<div class="form-group">
+    {% if field.label %}
+        <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}
+                <span class="required">*</span>
+            {% endif %}
+        </label>
+    {% endif %}
+    
+    {{ field }}
+    
+    {% if field.errors %}
+        <div class="error">
+            {% for error in field.errors %}
+                <span>{{ error }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% if field.help_text %}
+        <small class="help-text">{{ field.help_text }}</small>
+    {% endif %}
+</div>

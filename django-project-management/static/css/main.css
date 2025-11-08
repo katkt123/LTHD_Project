@@ -1,0 +1,209 @@
+/* Base styles and variables */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* Import modular CSS files */
+@import url('components/layout.css');
+@import url('components/buttons.css');
+@import url('components/forms.css');
+@import url('components/cards.css');
+@import url('components/typography.css');
+@import url('components/utilities.css');
+@import url('components/badges.css');
+
+/* Import page-specific styles */
+@import url('pages/dashboard.css');
+@import url('pages/login.css');
+
+/* Core variables */
+:root {
+    /* Primary colors */
+    --md-primary: #6200ee;
+    --md-primary-variant: #3700b3;
+    --md-primary-light: #bb86fc;
+    --md-primary-container: rgba(98, 0, 238, 0.08);
+    --md-primary-transparent: rgba(98, 0, 238, 0.12);
+    
+    /* Secondary colors */
+    --md-secondary: #03dac6;
+    --md-secondary-variant: #018786;
+    --md-secondary-light: #b2dfdb;
+    
+    /* Error colors */
+    --md-error: #b00020;
+    --md-error-light: #ef5350;
+    
+    /* Surface & Background */
+    --md-background: #f5f5f5;
+    --md-surface: #ffffff;
+    
+    /* Text colors */
+    --md-on-primary: #ffffff;
+    --md-on-secondary: #000000;
+    --md-on-background: rgba(0, 0, 0, 0.87);
+    --md-on-surface: rgba(0, 0, 0, 0.87);
+    --md-on-error: #ffffff;
+    
+    /* Text emphasis levels */
+    --md-text-high-emphasis: rgba(0, 0, 0, 0.87);
+    --md-text-medium-emphasis: rgba(0, 0, 0, 0.6);
+    --md-text-disabled: rgba(0, 0, 0, 0.38);
+    
+    /* Border, divider and utilities */
+    --md-border: rgba(0, 0, 0, 0.12);
+    --md-border-color: rgba(0, 0, 0, 0.12);
+    --md-divider: rgba(0, 0, 0, 0.12);
+    
+    /* Surface variants */
+    --md-surface-variant: #f3f3f3;
+    --md-on-surface-variant: rgba(0, 0, 0, 0.6);
+    
+    /* State & Status colors */
+    --md-success: #4caf50;
+    --md-success-container: #e8f5e9;
+    --md-on-success: #ffffff;
+    --md-on-success-container: #1b5e20;
+    
+    --md-warning: #ff9800;
+    --md-warning-container: #fff3e0;
+    --md-on-warning: #000000;
+    --md-on-warning-container: #e65100;
+    
+    --md-info: #2196f3;
+    --md-info-container: #e3f2fd;
+    --md-on-info: #ffffff;
+    --md-on-info-container: #0d47a1;
+    
+    /* Elevation (shadows) */
+    --md-elevation-1: 0 2px 1px -1px rgba(0,0,0,.2),
+                      0 1px 1px 0 rgba(0,0,0,.14),
+                      0 1px 3px 0 rgba(0,0,0,.12);
+    --md-elevation-2: 0 3px 1px -2px rgba(0,0,0,.2),
+                      0 2px 2px 0 rgba(0,0,0,.14),
+                      0 1px 5px 0 rgba(0,0,0,.12);
+    --md-elevation-3: 0 3px 3px -2px rgba(0,0,0,.2),
+                      0 3px 4px 0 rgba(0,0,0,.14),
+                      0 1px 8px 0 rgba(0,0,0,.12);
+    --md-elevation-4: 0 2px 4px -1px rgba(0,0,0,.2),
+                      0 4px 5px 0 rgba(0,0,0,.14),
+                      0 1px 10px 0 rgba(0,0,0,.12);
+    --md-elevation-6: 0 3px 5px -1px rgba(0,0,0,.2),
+                      0 6px 10px 0 rgba(0,0,0,.14),
+                      0 1px 18px 0 rgba(0,0,0,.12);
+    --md-elevation-8: 0 5px 5px -3px rgba(0,0,0,.2),
+                      0 8px 10px 1px rgba(0,0,0,.14),
+                      0 3px 14px 2px rgba(0,0,0,.12);
+    
+    /* Animation & Transition */
+    --md-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --md-transition-emphasized: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Shapes */
+    --md-border-radius-small: 4px;
+    --md-border-radius: 8px;
+    --md-border-radius-large: 16px;
+    --md-border-radius-full: 9999px;
+    
+    /* Typography */
+    --md-font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --md-font-size-body: 1rem;
+    --md-line-height: 1.5;
+}
+
+/* Base styling */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--md-font-family);
+    background-color: var(--md-background);
+    margin: 0;
+    padding: 0;
+    color: var(--md-on-surface);
+    line-height: var(--md-line-height);
+    font-size: 16px;
+}
+
+/* Common header and footer styling */
+header {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    padding: 16px 24px;
+    box-shadow: var(--md-elevation-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    position: relative;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+header a, header h1 {
+    color: var(--md-on-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Layout */
+main {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px;
+    }
+    
+    header nav {
+        margin-top: 12px;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    main {
+        padding: 16px;
+    }
+}
+
+/* Logout form in header */
+.logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.logout-form button {
+    background-color: transparent;
+    color: var(--md-on-primary);
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 12px 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color var(--md-transition) ease;
+}
+
+.logout-form button:hover {
+    background-color: var(--md-primary-variant);
+}

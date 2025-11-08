@@ -1,0 +1,131 @@
+{% extends "app/base.html" %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ project.title }}</h2>
+    <p>{{ project.description }}</p>
+    
+    <div class="action-buttons">
+        {% if project.created_by == user %}
+            <a href="{% url 'update_project' project.pk %}" class="button">Chỉnh sửa</a>
+            <a href="{% url 'delete_project' project.pk %}" class="button danger">Xóa</a>
+            <a href="{% url 'manage_members' project.pk %}" class="button">Thành viên</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>Thành viên dự án</h3>
+    <ul class="member-list">
+        <li><strong>Người tạo:</strong> {{ project.created_by.username }}</li>
+        {% for member in project.members.all %}
+            {% if member != project.created_by %}
+                <li>{{ member.username }}</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card task-list-header">
+    <div class="task-header-content">
+        <h3>Công việc</h3>
+        {% if project.created_by == user %}
+            <a href="{% url 'create_task' project.pk %}" class="button">Thêm công việc mới</a>
+        {% endif %}
+    </div>
+    
+    <div class="task-filter">
+        <form method="get" class="task-filter-form">
+            <select name="status" id="status-filter" onchange="this.form.submit()">
+                <option value="" {% if not request.GET.status %}selected{% endif %}>Tất cả trạng thái</option>
+                <option value="To Do" {% if request.GET.status == 'To Do' %}selected{% endif %}>To Do</option>
+                <option value="In Progress" {% if request.GET.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Pending Approval" {% if request.GET.status == 'Pending Approval' %}selected{% endif %}>Pending Approval</option>
+                <option value="Done" {% if request.GET.status == 'Done' %}selected{% endif %}>Done</option>
+                <option value="Cancelled" {% if request.GET.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+            <select name="assigned_to" id="assigned-filter" onchange="this.form.submit()">
+                <option value="" {% if not request.GET.assigned_to %}selected{% endif %}>Tất cả người thực hiện</option>
+                {% for member in project.members.all %}
+                    <option value="{{ member.pk }}" {% if request.GET.assigned_to == member.pk|stringformat:"i" %}selected{% endif %}>{{ member.username }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+</div>
+
+{% if tasks %}
+    <div class="task-list">
+        {% for task in tasks %}
+
+            <div class="card task-card">
+                <div class="task-status status-{{ task.status|slugify }}">{{ task.status }}</div>
+                <div class="task-content">
+                    <h4>
+                        <a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+                    </h4>
+                    <div class="task-meta">
+                        {% if task.assigned_to %}
+                            <p class="assigned-to">Giao cho: {{ task.assigned_to.username }}</p>
+                        {% else %}
+                            <p class="assigned-to">Chưa giao</p>
+                        {% endif %}
+                        {% if task.deadline %}
+                            <p class="deadline">Hạn: {{ task.deadline|date:"d/m/Y" }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="task-actions">
+                        {% if task.assigned_to == user and task.status == 'In Progress' %}
+                            <!-- Nút hoàn thành cho người được giao -->
+                            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                                  onsubmit="return confirm('Hoàn thành công việc này?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="complete">
+                                <input type="hidden" name="next" value="project_detail">
+                                <button type="submit" class="button small success">Hoàn thành</button>
+                            </form>
+
+                        {% elif task.created_by == user and task.status == 'Pending Approval' %}
+                            <!-- Nút chấp nhận và từ chối cho người giao việc -->
+                            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                                  onsubmit="return confirm('Chấp nhận hoàn thành?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="approve">
+                                <input type="hidden" name="next" value="project_detail">
+                                <button type="submit" class="button small success">Chấp nhận</button>
+                            </form>
+                            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                                  onsubmit="return confirm('Từ chối và yêu cầu làm lại?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="reject">
+                                <input type="hidden" name="next" value="project_detail">
+                                <button type="submit" class="button small warning">Từ chối</button>
+                            </form>
+                        {% elif task.status == 'Pending Approval' and task.assigned_to == user %}
+                            <!-- Trạng thái chờ phê duyệt cho người được giao -->
+                            <span class="small-badge badge-pending">Chờ phê duyệt</span>
+                        {% endif %}
+                        
+                        {% if task.is_overdue %}
+                            <span class="small-badge badge-overdue">Quá hạn</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    {% if request.GET.status or request.GET.assigned_to %}
+        <div class="alert alert-info">
+            <p>Không tìm thấy công việc nào phù hợp với bộ lọc đã chọn.</p>
+            <p><a href="{% url 'project_detail' project.pk %}" class="button button-text">Xóa bộ lọc</a></p>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <p>Dự án này chưa có công việc nào.</p>
+        </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

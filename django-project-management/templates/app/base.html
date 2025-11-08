@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ứng dụng quản lý dự án{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'dashboard' %}"><h1>Quản lý dự án</h1></a>
+        <nav>
+            <a href="{% url 'project_list' %}" class="button">Dự án</a>
+            {% if user.is_authenticated %}
+                {% if user.profile.role == 'MANAGER' %}
+                    <a href="{% url 'create_project' %}" class="button">Tạo dự án</a>
+                    <span class="user-role manager">Manager</span>
+                {% elif user.profile.role == 'STAFF' %}
+                    <span class="user-role staff">Staff</span>
+                {% endif %}
+                <span class="username">{{ user.username }}</span>
+                <form class="logout-form" action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Đăng xuất</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="button">Đăng nhập</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Additional JavaScript -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

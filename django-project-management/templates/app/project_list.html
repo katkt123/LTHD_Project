@@ -1,0 +1,27 @@
+{% extends "app/base.html" %}
+
+{% block title %}Danh sách dự án{% endblock %}
+
+{% block content %}
+<div class="project-header">
+    <h2>Dự án của tôi</h2>
+    {% if user.profile.role == 'MANAGER' %}
+        <a href="{% url 'create_project' %}" class="button">Tạo dự án mới</a>
+    {% endif %}
+</div>
+
+{% if projects %}
+    <div class="project-grid">
+        {% for project in projects %}
+            <div class="card project-card">
+                <h3><a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a></h3>
+                <p>{{ project.description }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-projects">
+        <p>Bạn chưa có dự án nào.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,101 @@
+/* Utility classes */
+
+/* Border utilities */
+.border { border: 1px solid var(--md-border-color); }
+.border-top { border-top: 1px solid var(--md-border-color); }
+.border-right { border-right: 1px solid var(--md-border-color); }
+.border-bottom { border-bottom: 1px solid var(--md-border-color); }
+.border-left { border-left: 1px solid var(--md-border-color); }
+
+.border-primary { border-color: var(--md-primary); }
+.border-danger { border-color: var(--md-error); }
+.border-success { border-color: var(--md-success); }
+
+.rounded { border-radius: var(--md-border-radius); }
+.rounded-lg { border-radius: var(--md-border-radius-large); }
+.rounded-circle { border-radius: 50%; }
+.rounded-pill { border-radius: 999px; }
+
+/* Additional utility colors */
+.bg-light { 
+    background-color: #f8f9fa; 
+    color: var(--md-on-surface); 
+}
+
+.bg-dark { 
+    background-color: #343a40; 
+    color: white; 
+}
+
+/* Shadow utilities */
+.shadow-none { box-shadow: none !important; }
+.shadow-sm { box-shadow: var(--md-elevation-1); }
+.shadow { box-shadow: var(--md-elevation-2); }
+.shadow-lg { box-shadow: var(--md-elevation-4); }
+
+/* Visibility */
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+/* Misc */
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.cursor-pointer { cursor: pointer; }
+
+/* Alert boxes */
+.alert {
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--md-border-radius);
+}
+
+.alert p:last-child {
+    margin-bottom: 0;
+}
+
+.alert-info {
+    background-color: var(--md-info-container);
+    color: var(--md-on-info-container);
+    border-color: var(--md-info);
+}
+
+.alert-success {
+    background-color: var(--md-success-container);
+    color: var(--md-on-success-container);
+    border-color: var(--md-success);
+}
+
+.alert-warning {
+    background-color: var(--md-warning-container);
+    color: var(--md-on-warning-container);
+    border-color: var(--md-warning);
+}
+
+.alert-error {
+    background-color: var(--md-error-container);
+    color: var(--md-on-error-container);
+    border-color: var(--md-error);
+}
+.error-403 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    text-align: center;
+}
+
+.error-number {
+    font-size: 8rem;
+    font-weight: 700;
+    color: var(--md-error);
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.error-text {
+    font-size: 2rem;
+    color: var(--md-text-medium-emphasis);
+    margin-bottom: 2rem;
+}

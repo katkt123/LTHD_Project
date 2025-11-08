@@ -1,0 +1,237 @@
+{% extends "app/base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="task-detail-header">
+        <div>
+            <h2>{{ task.title }}</h2>
+            <p>
+                <a href="{% url 'project_detail' task.project.pk %}">{{ task.project.title }}</a>
+                • Tạo bởi: {{ task.created_by.username }} 
+                • {{ task.created_at|date:"d/m/Y H:i" }}
+            </p>
+        </div>
+        <div class="task-status-container">
+            <div class="task-detail-status status-{{ task.status|slugify }}">{{ task.status }}</div>
+            {% if task.is_overdue %}
+                <span class="badge badge-overdue">Quá hạn</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="task-description">
+        <h4>Mô tả công việc:</h4>
+        <p>{{ task.description }}</p>
+    </div>
+    
+    <div class="task-meta">
+        <p>
+            <strong>Giao cho:</strong> 
+            {% if task.assigned_to %}
+                {{ task.assigned_to.username }}
+            {% else %}
+                Chưa giao
+            {% endif %}
+        </p>
+        
+        {% if task.deadline %}
+            <p><strong>Hạn chót:</strong> {{ task.deadline|date:"d/m/Y" }}</p>
+        {% endif %}
+    </div>
+    
+    
+    <!-- Các nút hành động trạng thái -->
+    <div class="task-status-actions">
+        {% if task.assigned_to == user and task.status == 'In Progress' %}
+            <!-- Nút hoàn thành cho người được giao -->
+            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                  onsubmit="return confirm('Xác nhận hoàn thành công việc này?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="complete">
+                <button type="submit" class="button success">Hoàn thành</button>
+            </form>
+        {% endif %}
+
+        {% if task.assigned_to == user and task.status == 'Pending Approval' %}
+            <!-- Nút disabled cho trạng thái chờ phê duyệt -->
+            <button type="button" class="button disabled" disabled>Chờ phê duyệt</button>
+        {% endif %}
+
+
+
+        {% if task.created_by == user and task.status == 'Pending Approval' %}
+            <!-- Nút chấp nhận và từ chối cho người giao việc -->
+            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                  onsubmit="return confirm('Chấp nhận công việc này là hoàn thành?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="button success">Chấp nhận</button>
+            </form>
+            <form method="post" action="{% url 'update_task_status' task.pk %}" class="inline-form"
+                  onsubmit="return confirm('Từ chối và yêu cầu làm lại?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="button warning">Từ chối</button>
+            </form>
+        {% endif %}
+    </div>
+    
+    <div class="action-buttons">
+        {% if task.created_by == user %}
+            <a href="{% url 'update_task' task.pk %}" class="button">Chỉnh sửa công việc</a>
+        {% endif %}
+        
+        {% if task.created_by == user and task.status != 'Done' and task.status != 'Cancelled' %}
+            <a href="{% url 'delete_task' task.pk %}" class="button danger">Hủy</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Subtasks section -->
+{% if task.subtasks.all %}
+    <div class="card">
+        <h4>Tiến độ công việc</h4>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ task.progress }}%;">{{ task.progress }}%</div>
+        </div>
+    </div>
+{% endif %}
+
+
+{% if subtasks %}
+    <div class="card">
+        <h3>Công việc con</h3>
+        
+        <div class="task-list">
+            {% for subtask in subtasks %}
+                <div class="card task-card">
+                    <div class="task-status status-{{ subtask.status|slugify }}">{{ subtask.status }}</div>
+                    <div class="task-content">
+                        <h4><a href="{% url 'task_detail' subtask.pk %}">{{ subtask.title }}</a></h4>
+                        <div class="task-meta">
+                            {% if subtask.assigned_to %}
+                                <p class="assigned-to">Giao cho: {{ subtask.assigned_to.username }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Chưa có công việc con nào.</p>
+            {% endfor %}
+        </div>
+        {% if task.project.created_by == user %}
+        <div class="action-buttons">
+            <a href="{% url 'add_subtask' task.pk %}" class="button">Thêm công việc con</a>
+        </div>
+        {% endif %}
+    </div>
+{% endif %}
+
+{% if has_permission %}
+<!-- File attachments section -->
+<div class="card">
+        <h3>Tệp đính kèm</h3>
+        
+        <div class="file-list">
+            {% if files %}
+                {% for file in files %}
+                    <div class="file-item">
+                        <div class="file-info">
+                            <div class="file-name">
+                                <a href="{{ file.file.url }}" target="_blank">{{ file.file.name|slice:"11:" }}</a>
+                            </div>
+                            <div class="file-meta">
+                                {{ file.uploaded_at|date:"d/m/Y H:i" }} • {{ file.uploaded_by.username }}
+                            </div>
+                        </div>
+                        
+                        {% if task.created_by == user or user == file.uploaded_by %}
+                            <form method="post" action="{% url 'delete_file' file.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="button small danger">Xóa</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Chưa có tệp đính kèm nào.</p>
+            {% endif %}
+        </div>
+
+        <div class="file-upload-form">
+            <form method="post" action="{% url 'upload_file' task.pk %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                {% if file_upload_form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ file_upload_form.non_field_errors }}
+                    </div>
+                {% endif %}
+                
+                <div class="form-group">
+                    <label for="{{ file_upload_form.file.id_for_label }}">{{ file_upload_form.file.label }}:</label>
+                    {{ file_upload_form.file }}
+                    {% if file_upload_form.file.errors %}
+                        <div class="error">{{ file_upload_form.file.errors }}</div>
+                    {% endif %}
+                    {% if file_upload_form.file.help_text %}
+                        <small class="help-text">{{ file_upload_form.file.help_text }}</small>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="button">Tải lên</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Comments section -->
+    <div class="card">
+        <h3>Bình luận</h3>
+        
+        <div class="comment-list">
+            {% if comments %}
+                {% for comment in comments %}
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">{{ comment.author.username }}</span>
+                            <span class="comment-date">{{ comment.created_at|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        <div class="comment-content">{{ comment.content }}</div>
+                        {% if task.created_by == user or user == comment.author %}
+                            <form method="post" action="{% url 'delete_comment' comment.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="button small danger">Xóa</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Chưa có bình luận nào.</p>
+            {% endif %}
+        </div>
+        
+        <div class="comment-form">
+            <form method="post" action="{% url 'add_comment' task.pk %}">
+                {% csrf_token %}
+                
+                {% if comment_form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ comment_form.non_field_errors }}
+                    </div>
+                {% endif %}
+                
+                <div class="form-group">
+                    <label for="{{ comment_form.content.id_for_label }}">{{ comment_form.content.label }}:</label>
+                    {{ comment_form.content }}
+                    {% if comment_form.content.errors %}
+                        <div class="error">{{ comment_form.content.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="button">Gửi bình luận</button>
+            </form>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

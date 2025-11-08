@@ -1,0 +1,163 @@
+{% extends "app/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Bảng điều khiển</h2>
+
+<!-- Thống kê tổng quan -->
+<div class="stats-overview">
+    <div class="card stat-card">
+        <div class="stat-icon">📁</div>
+        <div class="stat-content">
+            <h3>Tổng số dự án</h3>
+            <p class="stat-number">{{ total_projects }}</p>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-content">
+            <h3>Tổng số công việc</h3>
+            <p class="stat-number">{{ total_tasks }}</p>
+        </div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+            <h3>Công việc đã hoàn thành</h3>
+            <p class="stat-number">{{ completed_tasks }}</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ completion_rate }}%;">{{ completion_rate }}%</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Biểu đồ và danh sách công việc -->
+<div class="dashboard-flex">
+    <!-- Biểu đồ trạng thái công việc -->
+    <div class="card">
+        <h3>Trạng thái công việc</h3>
+        <div class="doughnut-wrapper">
+            <div class="chart-container">
+                <canvas id="taskStatusChart"></canvas>
+            </div>
+            <div class="chart-legend" id="chartLegend">
+            </div>
+            <div class="dashboard-metrics">
+                <div class="metrics-item">Tổng số: {{ total_tasks }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Công việc sắp đến hạn -->
+    <div class="card">
+        <h3>Công việc sắp đến hạn</h3>
+        {% if upcoming_tasks %}
+        <ul class="task-list">
+            {% for task in upcoming_tasks %}
+            <li class="task-item">
+                <div class="task-title"><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></div>
+                <div class="task-meta">
+                    <span class="task-project">{{ task.project.title }}</span>
+                    <span class="task-deadline {% if task.deadline|date:'Y-m-d' <= now|date:'Y-m-d' %}urgent{% endif %}">
+                        {{ task.deadline|date:"d/m/Y" }}
+                    </span>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-list">Không có công việc sắp đến hạn</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Tiến độ dự án gần đây -->
+<div class="card">
+    <h3>Tiến độ dự án</h3>
+    {% if project_progress %}
+    <div class="project-progress-list">
+        {% for item in project_progress %}
+        <div class="project-progress-item">
+            <div class="project-info">
+                <h4><a href="{% url 'project_detail' item.project.pk %}">{{ item.project.title }}</a></h4>
+                <div class="task-count">
+                    <span>{{ item.completed_count }}/{{ item.tasks_count }} công việc hoàn thành</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ item.progress }}%;">{{ item.progress }}%</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-list">Không có dự án nào gần đây</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Biểu đồ trạng thái công việc
+        var statusLabels = {{ status_labels|safe }};
+        var statusData = {{ status_data|safe }};
+        var statusColors = {{ status_colors|safe }};
+        
+        var ctx = document.getElementById('taskStatusChart').getContext('2d');
+        var taskStatusChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: statusLabels,
+                datasets: [{
+                    data: statusData,
+                    backgroundColor: statusColors,
+                    borderWidth: 1,
+                    hoverOffset: 15,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                let value = context.formattedValue;
+                                return label + ': ' + value + ' công việc';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        var legendContainer = document.getElementById('chartLegend');
+        statusLabels.forEach(function(label, index) {
+            var legendItem = document.createElement('div');
+            legendItem.className = 'legend-item';
+            
+            var legendColor = document.createElement('div');
+            legendColor.className = 'legend-color';
+            legendColor.style.backgroundColor = statusColors[index];
+            
+            var legendText = document.createElement('span');
+            legendText.className = 'legend-text';
+            legendText.innerText = label;
+            
+            legendItem.appendChild(legendColor);
+            legendItem.appendChild(legendText);
+            legendContainer.appendChild(legendItem);
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "app/base.html" %}
+
+{% block title %}Quản lý thành viên{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Quản lý thành viên: {{ project.title }}</h2>
+    
+    <h3>Thành viên hiện tại</h3>
+    <ul class="member-list current-members">
+        <li><strong>Người tạo:</strong> {{ project.created_by.username }}</li>
+        {% for member in project.members.all %}
+            {% if member != project.created_by %}
+                <li>
+                    {{ member.username }}
+                    {% if user == project.created_by %}
+                        <form method="post" action="{% url 'remove_member' project.pk member.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="button small danger">Xóa</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+    
+    {% if user == project.created_by %}
+        <h3>Thêm thành viên mới</h3>
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="{{ form.user.id_for_label }}">{{ form.user.label }}:</label>
+                {{ form.user }}
+                {% if form.user.errors %}
+                    <div class="error">{{ form.user.errors }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="button">Thêm thành viên</button>
+        </form>
+    {% endif %}
+    
+    <div class="action-buttons">
+        <a href="{% url 'project_detail' project.pk %}" class="button secondary">Quay lại dự án</a>
+    </div>
+</div>
+{% endblock %}

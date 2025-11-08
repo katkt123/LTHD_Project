@@ -1,0 +1,341 @@
+/* Form styles - Material Design */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group textarea,
+.form-group select {
+    padding: 8px 12px 8px 12px;
+    border: 1px solid var(--md-border);
+    border-radius: var(--md-border-radius-small);
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    transition: border-color var(--md-transition),
+                box-shadow var(--md-transition);
+    outline: none;
+}
+
+
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--md-primary);
+    box-shadow: 0 2px 4px rgba(98, 0, 238, 0.1);
+}
+
+
+
+textarea.form-control,
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-error {
+    color: var(--md-error);
+    font-size: 0.75rem;
+    margin-top: 6px;
+    margin-left: 12px;
+    display: block;
+}
+
+/* Django Forms Support */
+.error {
+    color: var(--md-error, #dc3545);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--md-border-radius-small, 4px);
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.help-text {
+    font-size: 0.875rem;
+    color: var(--md-on-surface-variant, #6c757d);
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Django SelectMultiple */
+.form-group select[multiple] {
+    min-height: 120px;
+    padding: 0.5rem;
+}
+
+.form-group select[multiple] option {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--md-border, #eee);
+}
+
+.form-group select[multiple] option:hover {
+    background-color: var(--md-primary-container, #f0f0f0);
+}
+
+/* Django CheckboxSelectMultiple (backup for other uses) */
+.form-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--md-border, #ddd);
+    border-radius: var(--md-border-radius-small, 4px);
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--md-surface, white);
+}
+
+.form-group ul li {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--md-border, #eee);
+}
+
+.form-group ul li:last-child {
+    border-bottom: none;
+}
+
+.form-group ul li label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    cursor: pointer;
+    margin: 0;
+}
+
+.form-group ul li input[type="checkbox"] {
+    margin-right: 0.5rem;
+    margin-bottom: 0;
+}
+
+/* Django Select Widget */
+.form-group select.form-control {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
+/* Required Field Indicator */
+.required {
+    color: var(--md-error, #dc3545);
+    font-weight: bold;
+    margin-left: 0.25rem;
+}
+
+/* Form Field Styling */
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--md-border, #ddd);
+    border-radius: var(--md-border-radius-small, 4px);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background-color: var(--md-surface, white);
+    color: var(--md-on-surface, #333);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--md-primary, #4CAF50);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.form-help {
+    color: var(--md-text-medium-emphasis);
+    font-size: 0.75rem;
+    margin-top: 6px;
+    margin-left: 12px;
+    display: block;
+}
+
+/* Error states */
+.form-group input.error,
+.form-group textarea.error,
+.form-group select.error {
+    border-color: var(--md-error);
+}
+
+.form-group input.error:focus,
+.form-group textarea.error:focus,
+.form-group select.error:focus {
+    border-color: var(--md-error);
+    box-shadow: 0 2px 4px rgba(176, 0, 32, 0.1);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    accent-color: var(--md-primary);
+    cursor: pointer;
+}
+
+.form-check label {
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--md-on-surface);
+    margin: 0;
+    padding: 0;
+    position: static;
+}
+
+/* Select styles - Material Design */
+.form-group select {
+    padding: 8px 40px 8px 12px;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.form-group select:hover {
+    border-color: var(--md-text-medium-emphasis);
+}
+
+.form-group input[type="file"] {
+    padding: 12px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]:hover {
+    background-color: var(--md-surface-variant);
+    border-color: var(--md-text-medium-emphasis);
+}
+
+/* Inline form styles */
+.form-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.inline-form {
+    display: inline-block;
+}
+
+/* Responsive form design */
+@media (max-width: 768px) {
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    
+    .form-inline .form-group {
+        margin-bottom: 16px;
+    }
+    
+    .status-select,
+    .task-filter-form select {
+        /* width: 100%; */
+        min-width: auto;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Form utilities */
+.form-required::after {
+    content: " *";
+    color: var(--md-error);
+}
+
+.form-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.form-readonly {
+    background-color: var(--md-surface-variant);
+    cursor: not-allowed;
+}
+
+/* Focus indicators for accessibility */
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible,
+.status-select:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+}
+
+/* Status select - Material Design */
+.status-select {
+    min-width: 120px;
+    padding: 8px 32px 8px 12px;
+    border: 1px solid var(--md-border);
+    border-radius: var(--md-border-radius-small);
+    font-family: inherit;
+    font-size: 0.875rem;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-position: right 8px center;
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: border-color var(--md-transition),
+                box-shadow var(--md-transition);
+    outline: none;
+}
+
+.status-select:focus {
+    border-color: var(--md-primary);
+    box-shadow: 0 2px 4px rgba(98, 0, 238, 0.1);
+}
+
+.status-select:hover {
+    background-color: var(--md-surface-variant);
+}
+#comment {
+    width: 100%;
+}
+
+/* Disabled fields styling */
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.65;
+}

@@ -1,0 +1,58 @@
+/* Card component */
+.card {
+    background-color: var(--md-surface);
+    padding: 24px;
+    border-radius: var(--md-border-radius);
+    box-shadow: var(--md-elevation-1);
+    margin-bottom: 24px;
+    transition: box-shadow var(--md-transition);
+}
+
+.card:hover {
+    box-shadow: var(--md-elevation-2);
+}
+
+.card-title {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: var(--md-on-surface);
+    font-size: 1.25rem;
+}
+
+.card-body {
+    color: var(--md-text-medium-emphasis);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-footer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--md-border);
+}
+
+/* Special card types */
+.card.elevated {
+    box-shadow: var(--md-elevation-2);
+}
+
+.card.bordered {
+    border: 1px solid var(--md-border);
+    box-shadow: none;
+}
+
+.card.compact {
+    padding: 16px;
+}
+
+.card.flat {
+    box-shadow: none;
+    background-color: transparent;
+    padding: 0;
+}

@@ -1,0 +1,22 @@
+{% extends "app/base.html" %}
+
+{% block title %}Hủy công việc{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Xác nhận hủy công việc</h2>
+    <p>Bạn có chắc chắn muốn hủy công việc "<strong>{{ task.title }}</strong>" không?</p>
+    
+    {% if task.assigned_to %}
+        <p>Công việc này đã được giao cho <strong>{{ task.assigned_to.username }}</strong>.</p>
+    {% else %}
+        <p>Công việc này chưa được giao cho bất kỳ nhân viên nào.</p>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="button danger">Xác nhận hủy</button>
+        <a href="{% url 'task_detail' task.pk %}" class="button secondary">Quay lại</a>
+    </form>
+</div>
+{% endblock %}

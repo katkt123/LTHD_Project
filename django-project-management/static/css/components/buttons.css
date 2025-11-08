@@ -1,0 +1,225 @@
+/* Button styles*/
+.button,
+button[type="submit"],
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    height: 40px;
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    text-decoration: none;
+    border: none;
+    border-radius: var(--md-border-radius-small);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: var(--md-elevation-2);
+    transition: background-color var(--md-transition),
+                box-shadow var(--md-transition),
+                transform var(--md-transition);
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-width: 64px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+/* Ripple effect */
+.button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+}
+
+.button:focus:not(:active)::after {
+    animation: ripple 0.8s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(100, 100);
+        opacity: 0;
+    }
+}
+
+.button:hover {
+    background-color: var(--md-primary-variant);
+    box-shadow: var(--md-elevation-4);
+}
+
+.button:active {
+    box-shadow: var(--md-elevation-8);
+    transform: translateY(1px);
+}
+
+/* Secondary button */
+.button.secondary {
+    background-color: var(--md-secondary);
+    color: var(--md-on-secondary);
+}
+
+.button.secondary:hover {
+    background-color: var(--md-secondary-variant);
+    color: var(--md-on-primary); /* Secondary variant typically has white text */
+}
+
+/* Danger button */
+.button.danger {
+    background-color: var(--md-error);
+    color: var(--md-on-error);
+}
+
+.button.danger:hover {
+    background-color: #c62828; /* Darker red */
+}
+
+/* Success button */
+.button.success {
+    background-color: var(--md-success, #4caf50);
+    color: var(--md-on-success, white);
+}
+
+.button.success:hover {
+    background-color: #388e3c; /* Darker green */
+}
+
+/* Warning button */
+.button.warning {
+    background-color: var(--md-warning, #ff9800);
+    color: var(--md-on-warning, white);
+}
+
+.button.warning:hover {
+    background-color: #f57c00; /* Darker orange */
+}
+
+/* Size variants */
+.button.small {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.8125rem;
+    min-width: 48px;
+}
+
+.button.large {
+    height: 42px;
+    padding: 0 24px;
+    font-size: 0.9375rem;
+    min-width: 90px;
+}
+
+/* Outlined button variant */
+.button.outline {
+    background-color: transparent;
+    border: 1px solid var(--md-primary);
+    color: var(--md-primary);
+    box-shadow: none;
+}
+
+.button.outline:hover {
+    background-color: rgba(98, 0, 238, 0.04);
+}
+
+.button.outline:active {
+    background-color: rgba(98, 0, 238, 0.12);
+    box-shadow: none;
+}
+
+/* Outlined secondary */
+.button.outline.secondary {
+    border-color: var(--md-secondary);
+    color: var(--md-secondary-variant);
+}
+
+.button.outline.secondary:hover {
+    background-color: rgba(3, 218, 198, 0.04);
+}
+
+/* Outlined danger */
+.button.outline.danger {
+    border-color: var(--md-error);
+    color: var(--md-error);
+}
+
+.button.outline.danger:hover {
+    background-color: rgba(176, 0, 32, 0.04);
+}
+
+/* Text button variant */
+.button.text {
+    background-color: transparent;
+    color: var(--md-primary);
+    box-shadow: none;
+    min-width: 48px;
+    padding: 0 8px;
+}
+
+.button.text:hover {
+    background-color: rgba(98, 0, 238, 0.04);
+}
+
+.button.text:active {
+    background-color: rgba(98, 0, 238, 0.12);
+}
+
+/* Disabled state */
+.button:disabled,
+.button.disabled {
+    background-color: var(--md-disabled-bg, rgba(0, 0, 0, 0.12));
+    color: var(--md-disabled-text, rgba(0, 0, 0, 0.38));
+    cursor: default;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.button.outline:disabled,
+.button.outline.disabled,
+.button.text:disabled,
+.button.text.disabled {
+    background-color: transparent;
+    border-color: var(--md-disabled-bg, rgba(0, 0, 0, 0.12));
+    color: var(--md-disabled-text, rgba(0, 0, 0, 0.38));
+}
+
+/* Text button variant */
+.button-text,
+.button.button-text {
+    background-color: transparent;
+    color: var(--md-primary);
+    box-shadow: none;
+    text-decoration: underline;
+    padding: 8px 12px;
+    height: auto;
+    min-width: auto;
+}
+
+.button-text:hover,
+.button.button-text:hover {
+    background-color: var(--md-primary-container, rgba(98, 0, 238, 0.08));
+    text-decoration: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}

@@ -1,0 +1,12 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Không có quyền truy cập{% endblock %}
+
+{% block content %}
+<div class="error-403">
+    <div class="error-number">403</div>
+    <div class="error-text">Forbidden</div>
+    <div class="error-text">Bạn không có quyền thực hiện hành động này</div>
+    <a href="{% url 'dashboard' %}" class="button">Trang chủ</a>
+</div>
+{% endblock %}

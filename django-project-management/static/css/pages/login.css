@@ -1,0 +1,98 @@
+/* Login page specific styles */
+
+html, body {
+    height: 100%;
+}
+
+body.login-page {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--md-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: var(--md-on-background);
+}
+
+.login-card {
+    background-color: var(--md-surface);
+    padding: 40px;
+    border-radius: var(--md-border-radius);
+    box-shadow: var(--md-elevation-2);
+    width: 320px;
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--md-on-surface);
+    font-weight: 500;
+}
+
+.login-form p {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color var(--md-transition) ease;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: var(--md-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--md-primary-transparent);
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    border-radius: var(--md-border-radius-small);
+    cursor: pointer;
+    transition: background-color var(--md-transition), box-shadow var(--md-transition);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 10px;
+    box-shadow: var(--md-elevation-1);
+}
+
+.login-button:hover {
+    background-color: var(--md-primary-variant);
+    box-shadow: var(--md-elevation-2);
+}
+
+.login-footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.login-footer a {
+    color: var(--md-primary);
+    text-decoration: none;
+    transition: color var(--md-transition);
+}
+
+.login-footer a:hover {
+    color: var(--md-primary-variant);
+    text-decoration: underline;
+}
